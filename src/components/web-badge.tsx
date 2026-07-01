@@ -1,20 +1,18 @@
 import { version } from 'expo/package.json';
 import { Image } from 'expo-image';
-import { useColorScheme, StyleSheet } from 'react-native';
+import { StyleSheet, Text, useColorScheme, View } from 'react-native';
 
-import { ThemedText } from './themed-text';
-import { ThemedView } from './themed-view';
-
-import { Spacing } from '@/constants/theme';
+import { Spacing, useStyles } from '@/styles';
 
 export function WebBadge() {
+  const s = useStyles();
   const scheme = useColorScheme();
 
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="code" themeColor="textSecondary" style={styles.versionText}>
+    <View style={[styles.container, s.bg]}>
+      <Text style={[s.textCode, { color: s.theme.textSecondary }, styles.versionText]}>
         v{version}
-      </ThemedText>
+      </Text>
       <Image
         source={
           scheme === 'dark'
@@ -23,7 +21,7 @@ export function WebBadge() {
         }
         style={styles.badgeImage}
       />
-    </ThemedView>
+    </View>
   );
 }
 

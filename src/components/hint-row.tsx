@@ -1,10 +1,7 @@
 import type { ReactNode } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { ThemedText } from './themed-text';
-import { ThemedView } from './themed-view';
-
-import { Spacing } from '@/constants/theme';
+import { Spacing, useStyles } from '@/styles';
 
 type HintRowProps = {
   title?: string;
@@ -12,12 +9,13 @@ type HintRowProps = {
 };
 
 export function HintRow({ title = 'Try editing', hint = 'app/index.tsx' }: HintRowProps) {
+  const s = useStyles();
   return (
     <View style={styles.stepRow}>
-      <ThemedText type="small">{title}</ThemedText>
-      <ThemedView type="backgroundSelected" style={styles.codeSnippet}>
-        <ThemedText themeColor="textSecondary">{hint}</ThemedText>
-      </ThemedView>
+      <Text style={s.textSmall}>{title}</Text>
+      <View style={[styles.codeSnippet, s.bgSelected]}>
+        <Text style={s.textSecondary}>{hint}</Text>
+      </View>
     </View>
   );
 }
@@ -29,7 +27,7 @@ const styles = StyleSheet.create({
   },
   codeSnippet: {
     borderRadius: Spacing.two,
-    paddingVertical: Spacing.half,
+    paddingVertical: 2,
     paddingHorizontal: Spacing.two,
   },
 });
